@@ -1,0 +1,25 @@
+type Movie {
+    id: ID!
+    title: String!
+    year: Int!
+    genre: String!
+    reviews: [Review!]!
+    actors: [Actor!]!
+}
+
+type Review {
+    id: ID!
+    user: String!
+    score: Int!
+    comment: String!
+}
+
+type Actor {
+    id: ID!
+    name: String!
+}
+
+type Query {
+  movies(limit: Int = 100, offset: Int = 0): [Movie!]!
+  actors: [Actor!]!
+}
